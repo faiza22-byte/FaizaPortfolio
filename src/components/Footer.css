@@ -1,0 +1,185 @@
+.footer {
+  padding: 120px 20px 40px;
+  background: var(--bg);
+}
+
+/* layout */
+.footer__container {
+  max-width: 1100px;
+  margin: 0 auto;
+
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 60px;
+}
+
+/* LEFT */
+.footer__title {
+  font-family: var(--font-display);
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.footer__subtitle {
+  margin-top: 14px;
+  color: rgba(245,244,240,0.7);
+}
+
+/* ICON DOCK */
+.footer__dock {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+}
+
+/* ICON ITEM (FIX BLUR HERE) */
+.footer__icon-item {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 14px;
+
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+
+  color: var(--text);
+  font-size: 20px;
+
+  cursor: pointer;
+
+  /* 🔥 FIX BLUR */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
+  -webkit-font-smoothing: antialiased;
+
+  transition: background 0.2s ease, border 0.2s ease;
+}
+
+.footer__icon-item:hover {
+  border-color: var(--accent);
+  background: rgba(124,158,255,0.08);
+}
+
+/* DOWNLOAD BUTTON */
+.footer__download-btn {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  padding: 14px 20px;
+  border-radius: 14px;
+
+  background: #ffffff;
+  color: #0a0a0f;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  text-decoration: none;
+  cursor: pointer;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+
+  transition: all 0.25s ease;
+
+  transform: translateZ(0);
+}
+
+/* ICON */
+.footer__download-icon {
+  font-size: 18px;
+  color: #0a0a0f;
+}
+
+/* TEXT */
+.footer__download-text {
+  position: relative;
+  z-index: 2;
+}
+
+/* ===========================
+   1. APPLE GLOW HOVER
+   =========================== */
+.footer__download-btn:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow:
+    0 20px 60px rgba(255, 255, 255, 0.12),
+    0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+/* ===========================
+   2. LIQUID SHINE SWEEP
+   =========================== */
+.footer__shine {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(0, 0, 0, 0.08),
+    transparent
+  );
+
+  transform: skewX(-20deg);
+}
+
+.footer__download-btn:hover .footer__shine {
+  animation: shineMove 0.9s ease;
+}
+
+@keyframes shineMove {
+  0% { left: -120%; }
+  100% { left: 220%; }
+}
+
+/* ===========================
+   3. CLICK FEEDBACK (PRESS FEEL)
+   =========================== */
+.footer__download-btn:active {
+  transform: scale(0.98);
+}
+
+/* ===========================
+   4. OPTIONAL: DARK MODE FEEL (fallback safety)
+   =========================== */
+@media (prefers-color-scheme: dark) {
+  .footer__download-btn {
+    box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+  }
+}
+
+/* bottom */
+.footer__bottom {
+  max-width: 1100px;
+  margin: 60px auto 0;
+  padding-top: 20px;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 12px;
+  color: rgba(245,244,240,0.45);
+
+  border-top: 1px solid var(--line);
+}
+
+/* responsive */
+@media (max-width: 800px) {
+  .footer__container {
+    grid-template-columns: 1fr;
+  }
+}

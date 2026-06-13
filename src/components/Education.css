@@ -1,0 +1,159 @@
+.edu {
+  padding: 140px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top:16px;
+}
+
+/* HEADER */
+.edu__header {
+  text-align: center;
+  max-width: 700px;
+  margin-bottom: 60px;
+}
+
+.edu__eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+}
+
+.edu__title {
+  font-size: clamp(34px, 4vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-top: 12px;
+}
+
+/* GLASS CARD */
+.edu__card {
+  position: relative;
+  width: 100%;
+  max-width: 860px;
+
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 24px;
+
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+/* SOFT LIGHT GLOW */
+.edu__glow {
+  position: absolute;
+  inset: -200px;
+  background: radial-gradient(circle at 30% 20%, rgba(124,158,255,0.18), transparent 60%);
+  filter: blur(40px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* INNER */
+.edu__card-inner {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: 30px;
+  padding: 40px;
+}
+
+/* LEFT */
+.edu__badge {
+  font-size: 42px;
+  filter: drop-shadow(0 10px 30px rgba(124,158,255,0.25));
+}
+
+/* TEXT */
+.edu__degree {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.edu__institution {
+  margin-top: 6px;
+  color: rgba(255,255,255,0.6);
+}
+
+/* META */
+.edu__meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.edu__pill {
+  font-size: 12px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.edu__dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.4);
+}
+
+.edu__label {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+}
+
+.edu__cgpa {
+  font-size: 20px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #7c9eff, #9fffb0);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* PROGRESS */
+.edu__progress {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.edu__track {
+  flex: 1;
+  height: 6px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.edu__fill {
+  height: 100%;
+  background: linear-gradient(90deg, #7c9eff, #9fffb0);
+  border-radius: 999px;
+}
+
+.edu__percent {
+  font-size: 12px;
+  color: rgba(255,255,255,0.5);
+}
+
+/* RESPONSIVE */
+@media (max-width: 640px) {
+  .edu__card-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .edu__meta {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}

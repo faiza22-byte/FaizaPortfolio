@@ -1,0 +1,71 @@
+.about {
+  padding: 100px 0;
+  border-top: 1px solid var(--line);
+  margin-top: 60px;
+}
+
+.about__inner {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 80px;
+}
+
+.about__copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  margin: 18px 0 24px;
+}
+
+.about__copy p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  margin: 0 0 18px;
+  max-width: 560px;
+}
+
+.about__stack-label {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 24px;
+}
+
+.about__stack-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.about__stack-item {
+  width: 100px;
+  height: 100px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 30px;
+
+  background: transparent;   /* remove box */
+  border: none;              /* remove boundary */
+
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+.about__stack-item i {
+  font-size: 50px; /* bigger icons */
+  line-height: 1;
+}
+
+/* hover: subtle Apple-like lift instead of border */
+.about__stack-item:hover {
+  transform: translateY(-4px) scale(1.08);
+}

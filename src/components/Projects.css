@@ -1,0 +1,76 @@
+.projects {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top:0px;
+
+  background:
+    radial-gradient(circle at 20% 10%, rgba(124, 158, 255, 0.12), transparent 40%),
+    radial-gradient(circle at 80% 70%, rgba(159, 255, 176, 0.06), transparent 45%),
+    var(--bg);
+}
+
+/* HEADER (editorial layout like Apple site) */
+.projects__header {
+  width: 100%;
+  max-width: 880px;
+  margin-bottom: 50px; /* reduced from 80px */
+  padding-top: 0px;    /* remove extra spacing */
+}
+.projects__title {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 5vw, 70px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+  margin: 0 0 14px;
+  padding-top:0px;
+}
+
+.projects__title span {
+  color: var(--text-muted);
+  padding-top:0px;
+}
+
+.projects__header p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--text-muted);
+  max-width: 540px;
+  padding-top:0%
+}
+
+/* =========================
+   WORLD-CLASS GRID SYSTEM
+   (balanced, not dense)
+   ========================= */
+.projects__grid {
+  width: 100%;
+  max-width: 1240px;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px;
+
+  align-items: stretch;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px;
+  }
+}
+
+@media (max-width: 720px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .projects {
+    padding: 120px 16px 80px;
+  }
+}
