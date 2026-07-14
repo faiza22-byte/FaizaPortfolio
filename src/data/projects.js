@@ -13,144 +13,159 @@ const imgs = (folder, count) =>
 export const projects = [
 
 {
-id: 'sizewise',
-index: '01',
-name: 'SizeWise',
-tagline: 'AI foot measurement & virtual shoe try-on',
-summary:
-'Computer-vision system that measures feet from a live webcam feed and renders a realistic 3D virtual shoe try-on — solving the #1 problem in online footwear shopping: sizing.',
-tags: ['Computer Vision', 'YOLO', 'Three.js', 'FastAPI'],
-color: '#7C9EFF',
-cover: img('sizewise', 1),
-images: imgs('sizewise', 6),
+  id: 'sizewise',
+  index: '01',
+  name: 'SizeWise',
+  tagline: 'AI foot measurement & virtual shoe try-on',
 
-links: {
-github: 'https://lnkd.in/dJQkAzWB'
+  summary:
+    'Computer-vision system that measures feet from a live webcam feed and renders a realistic 3D virtual shoe try-on — solving the #1 problem in online footwear shopping: sizing.',
+
+  tags: ['Computer Vision', 'YOLO', 'Three.js', 'FastAPI'],
+
+  color: '#7C9EFF',
+
+  cover: img('sizewise', 1),
+
+  images: imgs('sizewise', 6),
+
+  video: 'https://www.youtube.com/embed/Qh1v9-5geT0',
+
+  links: {
+    github: 'https://lnkd.in/dJQkAzWB'
+  },
+
+  stack: {
+    Frontend: ['React.js'],
+
+    Backend: ['Node.js', 'FastAPI (Python)'],
+
+    'AI Models': [
+      'Custom-trained YOLO-Seg',
+      'YOLO Keypoint Detection'
+    ],
+
+    '3D & Rendering': [
+      'Three.js',
+      'GLTF/GLB Shoe Models (Blender)'
+    ],
+
+    Deployment: [
+      'Vercel',
+      'Render'
+    ],
+
+    Tooling: [
+      'Git',
+      'GitHub'
+    ]
+  },
+
+  overview:
+    'SizeWise is an intelligent system built to solve one of the biggest challenges in online footwear shopping: finding the correct shoe size and visualizing the fit without physically trying shoes on.',
+
+  features: [
+    'Detects and segments the user’s feet in real time',
+    'Calculates accurate foot measurements using AI',
+    'Detects custom foot keypoints for proper shoe alignment',
+    'Provides realistic virtual shoe try-on with 3D rendering',
+    'Helps users find the best fitting shoe size digitally'
+  ],
+
+  pipeline: [
+    'Webcam feed',
+    'YOLO-Seg foot segmentation',
+    'YOLO keypoint detection',
+    'Measurement extraction',
+    'FastAPI inference',
+    'Three.js virtual try-on'
+  ],
+
+  story:
+    'We started with traditional computer-vision techniques for foot measurement, but they struggled with lighting variations, inconsistent edge detection, background noise and real-world accuracy. To solve this, we trained our own YOLO-Segmentation model for accurate foot detection and a YOLO Keypoint Detection model for landmark detection, enabling precise shoe placement, rotation alignment, scaling, perspective correction and real-time movement tracking.'
 },
-
-stack: {
-Frontend: ['React.js'],
-Backend: ['Node.js', 'FastAPI (Python)'],
-'AI Models': [
-'Custom-trained YOLO-Seg',
-'YOLO Keypoint Detection'
-],
-'3D & Rendering': [
-'Three.js',
-'GLTF/GLB shoe models (Blender)'
-],
-Deployment: [
-'Vercel',
-'Render'
-],
-Tooling: [
-'Git & GitHub'
-]
-},
-
-overview:
-'SizeWise is an intelligent system built to solve one of the biggest challenges in online footwear shopping: finding the correct shoe size and visualizing the fit without physically trying shoes on.',
-
-features: [
-'Detects and segments the user’s feet in real time',
-'Calculates accurate foot measurements using AI',
-'Detects custom foot keypoints for proper shoe alignment',
-'Provides realistic virtual shoe try-on with 3D rendering',
-'Helps users find the best fitting shoe size digitally'
-],
-
-pipeline: [
-'Webcam feed',
-'YOLO-Seg foot segmentation',
-'YOLO keypoint detection',
-'Measurement extraction',
-'FastAPI inference',
-'Three.js virtual try-on'
-],
-
-story:
-'We started with traditional computer-vision techniques for foot measurement, but they struggled with lighting variations, inconsistent edge detection, background noise and real-world accuracy. To solve this, we trained our own YOLO-Segmentation model for accurate foot detection and a YOLO Keypoint Detection model for landmark detection — enabling precise shoe placement, rotation alignment, scaling, perspective correction and real-time movement tracking.'
-},
-
-
 {
-id: 'covenantwatch',
-index: '02',
-name: 'CovenantWatch',
-tagline: 'AI-powered loan covenant monitoring system',
-summary:
-'A full-stack RAG + real-time monitoring platform that reads loan agreements, tracks financial covenants against live accounting data, and alerts CFOs the instant a breach occurs.',
+  id: 'covenantwatch',
+  index: '02',
 
-tags: [
-'Hybrid RAG',
-'GPT-4o',
-'Real-time',
-'Full-Stack'
-],
+  name: 'CovenantWatch',
 
-color: '#9FFFB0',
+  tagline: 'AI-powered loan covenant monitoring system',
 
-cover: CW_SCREENSHOT,
+  summary:
+    'A full-stack RAG and real-time monitoring platform that reads loan agreements, tracks financial covenants against live accounting data, and alerts CFOs the instant a breach occurs.',
 
-images: imgs('covenantwatch', 17),
+  tags: [
+    'Hybrid RAG',
+    'GPT-4o',
+    'Real-time',
+    'Full-Stack'
+  ],
 
-links: {
-demo: 'https://lnkd.in/dssn65Fx'
-},
+  color: '#9FFFB0',
 
-stack: {
+  cover: CW_SCREENSHOT,
 
-Frontend: [
-'React + TypeScript',
-'Socket.IO real-time dashboard'
-],
+  images: [],
 
-Backend: [
-'Node.js + Express',
-'MongoDB',
-'QuickBooks Integration',
-'Socket.IO',
-'Nodemailer'
-],
+  video: 'https://www.youtube.com/watch?v=wF8zahiHYOI',
 
-'AI / Retrieval': [
-'ChromaDB + OpenAI text-embedding-3-large',
-'BM25 keyword search',
-'Reciprocal Rank Fusion (RRF)',
-'Maximal Marginal Relevance (MMR)',
-'GPT-4o generation with citations'
-]
+  links: {
+    demo: 'https://lnkd.in/dssn65Fx'
+  },
 
-},
+  stack: {
 
-overview:
-'Loan covenant compliance is poorly solved at the mid-market level. CovenantWatch eliminates manual monitoring by continuously analyzing agreements and financial data to detect compliance risks.',
+    Frontend: [
+      'React',
+      'TypeScript',
+      'Socket.IO'
+    ],
 
-features: [
+    Backend: [
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'QuickBooks Integration',
+      'Socket.IO',
+      'Nodemailer'
+    ],
 
-'Parses loan agreement PDFs with AI',
-'Extracts covenant logic, thresholds and conditions',
-'Syncs financial data from QuickBooks',
-'Recalculates covenant ratios automatically',
-'Monitors financial health against agreements',
-'Answers questions using grounded AI responses with citations',
-'Sends real-time breach alerts'
+    'AI / Retrieval': [
+      'ChromaDB',
+      'OpenAI text-embedding-3-large',
+      'BM25 Keyword Search',
+      'Reciprocal Rank Fusion (RRF)',
+      'Maximal Marginal Relevance (MMR)',
+      'GPT-4o'
+    ]
+  },
 
-],
+  overview:
+    'CovenantWatch automates loan covenant compliance by analyzing loan agreements, synchronizing financial data from accounting systems, continuously evaluating covenant status, and alerting finance teams before violations become critical.',
 
-pipeline: [
+  features: [
+    'AI-powered loan agreement parsing',
+    'Automatic extraction of covenant rules and financial thresholds',
+    'Nightly QuickBooks synchronization',
+    'Automatic covenant ratio calculations',
+    'Hybrid RAG pipeline for grounded question answering',
+    'Real-time covenant monitoring',
+    'Instant breach notifications through email and live dashboard'
+  ],
 
-'Document ingestion',
-'Semantic search using ChromaDB',
-'BM25 keyword retrieval',
-'RRF ranking fusion',
-'MMR context optimization',
-'GPT-4o response generation'
+  pipeline: [
+    'Loan Agreement Upload',
+    'AI Document Parsing',
+    'Hybrid Retrieval (ChromaDB + BM25)',
+    'Reciprocal Rank Fusion',
+    'MMR Context Selection',
+    'GPT-4o Response Generation',
+    'Real-time Monitoring & Alerts'
+  ],
 
-],
-
-story:
-'Loan agreements contain complex financial rules and edge cases. I built a hybrid retrieval pipeline combining semantic search and keyword search to improve accuracy, along with a real-time monitoring engine that evaluates covenant states and alerts stakeholders immediately.'
+  story:
+    'Loan agreements are complex legal documents with highly specific financial rules. To improve retrieval accuracy, I designed a hybrid RAG architecture combining semantic search, keyword search, reciprocal rank fusion, and context optimization. The platform continuously monitors financial data from QuickBooks and automatically notifies finance teams whenever a covenant approaches or exceeds its defined threshold.'
 },
 
 
@@ -184,7 +199,7 @@ video:
 
 links: {
 github:
-'https://github.com/faiza22-byte/AI-customer-support-system'
+'https://github.com/faiza22-byte/AI-customer-support-system-'
 },
 
 stack: {
@@ -371,107 +386,90 @@ story:
 
 
 {
-id: 'launchpad',
-index: '05',
+  id: 'launchpad',
+  index: '05',
 
-name: 'LaunchPad',
+  name: 'LaunchPad',
 
-tagline:
-'AI startup idea generator & market validation system',
+  tagline: 'AI startup idea generator & market validation system',
 
-summary:
-'An end-to-end AI pipeline that generates startup ideas, validates them using market signals, and automatically creates SaaS landing pages.',
+  summary:
+    'An end-to-end AI pipeline that generates startup ideas, validates them using real market signals, and automatically creates SaaS landing pages.',
 
-tags: [
-'GPT-4o-mini',
-'Market Intelligence',
-'Automation',
-'MERN'
-],
+  tags: [
+    'GPT-4o-mini',
+    'Market Intelligence',
+    'Automation',
+    'MERN'
+  ],
 
-color: '#FFC979',
+  color: '#FFC979',
 
-cover: img('launchpad', 1),
+  cover: img('launchpad', 1),
 
-images: imgs('launchpad', 16),
+  images: [],
 
-links: {
-github:
-'https://lnkd.in/Jd_FZcf'
-},
+  video: 'https://www.youtube.com/watch?v=GpidVA0yBaI',
 
-stack: {
+  links: {
+    github: 'https://github.com/faiza22-byte/LaunchPad'
+  },
 
-Frontend: [
-'React.js',
-'Tailwind CSS',
-'Framer Motion'
-],
+  stack: {
+    Frontend: [
+      'React.js',
+      'Tailwind CSS',
+      'Framer Motion'
+    ],
 
-Backend: [
-'Node.js',
-'Express.js'
-],
+    Backend: [
+      'Node.js',
+      'Express.js'
+    ],
 
-'AI Models': [
-'OpenAI GPT-4o-mini'
-],
+    'AI Models': [
+      'OpenAI GPT-4o-mini'
+    ],
 
-'Data Intelligence': [
-'SerpAPI'
-],
+    'Data Intelligence': [
+      'SerpAPI'
+    ],
 
-Database: [
-'MongoDB'
-],
+    Database: [
+      'MongoDB'
+    ],
 
-Architecture: [
-'REST API Design',
-'JSON Parsing',
-'Fallback Handling'
-]
+    Architecture: [
+      'REST API Design',
+      'Safe JSON Parsing',
+      'Fallback Handling'
+    ]
+  },
 
-},
+  overview:
+    'LaunchPad combines AI reasoning, market intelligence, and workflow automation to help entrepreneurs generate, validate, and refine startup ideas before investing time and resources into development.',
 
-overview:
-'LaunchPad combines AI reasoning, market intelligence and automation to help founders validate startup ideas before building.',
+  features: [
+    'Generates structured startup ideas using LLMs',
+    'Analyzes problem statements, solutions, and target markets',
+    'Extracts market pain points and competitor insights',
+    'Identifies feature gaps and business opportunities',
+    'AI-powered feasibility and validation scoring',
+    'Automatically generates SaaS landing pages'
+  ],
 
-features: [
+  pipeline: [
+    'Startup idea input',
+    'AI idea generation',
+    'Market research with SerpAPI',
+    'AI market analysis',
+    'Validation & scoring engine',
+    'Landing page generation',
+    'MongoDB storage'
+  ],
 
-'Generates structured startup ideas using LLMs',
-
-'Analyzes problem, solution and target market',
-
-'Extracts market pain points',
-
-'Identifies feature gaps',
-
-'AI feasibility scoring',
-
-'Generates SaaS landing pages automatically'
-
-],
-
-pipeline: [
-
-'Startup idea input',
-
-'AI idea generation',
-
-'Market research extraction',
-
-'AI validation',
-
-'Scoring engine',
-
-'Landing page generation',
-
-'MongoDB storage'
-
-],
-
-story:
-'The biggest challenge was making AI outputs consistent. I solved this using structured prompts, validation layers and fallback mechanisms to create a reliable startup analysis pipeline.'
+  story:
+    'LaunchPad was built to bridge the gap between idea generation and market validation. The biggest challenge was dealing with inconsistent LLM responses and noisy real-world market data. I solved this by implementing structured prompt engineering, robust JSON parsing, validation layers, and fallback mechanisms, resulting in a reliable AI-powered startup validation workflow.'
 },
 
 
