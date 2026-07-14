@@ -4,379 +4,998 @@ const CW_SCREENSHOT = 'data:image/png;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUN
 
 
 const img = (folder, n) =>
-  new URL(`../assets/images/${folder}/img${n}.jpg`, import.meta.url).href
+  new URL(`../assets/images/${folder}/img${n}.jpg`, import.meta.url).href;
 
 const imgs = (folder, count) =>
-  Array.from({ length: count }, (_, i) => img(folder, i + 1))
+  Array.from({ length: count }, (_, i) => img(folder, i + 1));
+
 
 export const projects = [
-  {
-    id: 'sizewise',
-    index: '01',
-    name: 'SizeWise',
-    tagline: 'AI foot measurement & virtual shoe try-on',
-    summary:
-      'Computer-vision system that measures feet from a live webcam feed and renders a realistic 3D virtual shoe try-on — solving the #1 problem in online footwear shopping: sizing.',
-    tags: ['Computer Vision', 'YOLO', 'Three.js', 'FastAPI'],
-    color: '#7C9EFF',
-    cover: img('sizewise', 1),
-    images: imgs('sizewise', 6),
-    links: {
-      github: 'https://lnkd.in/dJQkAzWB'
-    },
-    stack: {
-      Frontend: ['React.js'],
-      Backend: ['Node.js', 'FastAPI (Python)'],
-      'AI Models': ['Custom-trained YOLO-Seg', 'YOLO Keypoint Detection'],
-      '3D & Rendering': ['Three.js', 'GLTF/GLB shoe models (Blender)'],
-      Deployment: ['Vercel', 'Render'],
-      Tooling: ['Git & GitHub']
-    },
-    overview:
-      'SizeWise is an intelligent system built to solve one of the biggest challenges in online footwear shopping: finding the correct shoe size and visualizing the fit without physically trying shoes on.',
-    features: [
-      'Detects and segments the user\u2019s feet in real time',
-      'Calculates accurate foot measurements using AI',
-      'Detects custom foot keypoints for proper shoe alignment',
-      'Provides realistic virtual shoe try-on with 3D rendering',
-      'Helps users find the best fitting shoe size digitally'
-    ],
-    pipeline: [
-      'Webcam feed',
-      'YOLO-Seg foot segmentation',
-      'YOLO keypoint detection',
-      'Measurement extraction',
-      'FastAPI inference',
-      'Three.js virtual try-on'
-    ],
-    story:
-      'We started with traditional computer-vision techniques for foot measurement, but they struggled with lighting variations, inconsistent edge detection, background noise and real-world accuracy. To solve this, we trained our own YOLO-Segmentation model for accurate foot detection and a YOLO Keypoint Detection model for landmark detection — precise shoe placement, rotation alignment, scaling, perspective correction and real-time movement tracking. We manually annotated roughly 3,000\u20134,000 foot images to build a custom keypoint dataset.'
-  },
-  {
-    id: 'covenantwatch',
-    index: '02',
-    name: 'CovenantWatch',
-    tagline: 'AI-powered loan covenant monitoring system',
-    summary:
-      'A full-stack RAG + real-time monitoring platform that reads loan agreements, tracks financial covenants against live accounting data, and alerts CFOs the instant a breach occurs.',
-    tags: ['Hybrid RAG', 'GPT-4o', 'Real-time', 'Full-Stack'],
-    color: '#9FFFB0',
-    cover: CW_SCREENSHOT,
-    images: imgs('covenantwatch', 17),
-    links: {
-      demo: 'https://lnkd.in/dssn65Fx'
-    },
-    stack: {
-      Frontend: ['React + TypeScript', 'Socket.IO (real-time dashboard)'],
-      Backend: ['Node.js + Express', 'MongoDB', 'QuickBooks integration', 'Socket.IO', 'Nodemailer'],
-      'AI / Retrieval': [
-        'ChromaDB + OpenAI text-embedding-3-large',
-        'BM25 keyword search',
-        'Reciprocal Rank Fusion (RRF)',
-        'Maximal Marginal Relevance (MMR)',
-        'GPT-4o generation with citations'
-      ]
-    },
-    overview:
-      'Loan covenant compliance is poorly solved at the mid-market level — most PE-backed CFOs still track this manually in Excel once a quarter, and by the time a breach is found, it has already happened. CovenantWatch eliminates that gap entirely.',
-    features: [
-      'Parses loan agreement PDFs with AI',
-      'Extracts covenant logic, thresholds and conditions',
-      'Syncs financial data from QuickBooks every night at 2:00 AM',
-      'Recalculates all covenant ratios automatically',
-      'Monitors financial health against covenants daily',
-      'Answers natural-language questions over the agreement, grounded with citations',
-      'Sends real-time breach alerts via Socket.IO and email'
-    ],
-    pipeline: [
-      'Semantic search — ChromaDB + OpenAI embeddings retrieve contextually similar chunks',
-      'BM25 keyword search — surfaces exact financial terms, ratios and thresholds',
-      'RRF fusion — merges semantic & keyword rankings',
-      'MMR deduplication — removes redundant chunks, preserves diverse context',
-      'GPT-4o generation — answers grounded strictly in retrieved chunks with citations'
-    ],
-    story:
-      'Loan agreements are dense, inconsistent and full of edge cases — a single retrieval method isn\u2019t reliable enough, so I built a five-stage hybrid retrieval pipeline. Separately, a real-time monitoring engine runs an automated nightly sync at 2:00 AM, pulling financial data from QuickBooks, recalculating covenant ratios, and evaluating each covenant as SAFE, WARNING or BREACH. On a breach, Nodemailer instantly emails the CFO with the affected covenant, current ratio, threshold and recommended action — the CFO wakes up informed, not surprised.'
-  },
-  {
-    id: 'launchpad',
-    index: '03',
-    name: 'LaunchPad',
-    tagline: 'AI startup idea generator & market validation system',
-    summary:
-      'An end-to-end pipeline that generates startup ideas with LLMs, validates them against real market signals, and auto-generates a SaaS landing page for the winning idea.',
-    tags: ['GPT-4o-mini', 'Market Intelligence', 'Automation', 'MERN'],
-    color: '#FFC979',
-    cover: img('launchpad', 1),
-    images: imgs('launchpad', 16),
-    links: {
-      github: 'https://lnkd.in/dJd_FZcf'
-    },
-    stack: {
-      Frontend: ['React.js', 'Tailwind CSS', 'Framer Motion'],
-      Backend: ['Node.js', 'Express.js'],
-      'AI Models': ['OpenAI GPT-4o-mini'],
-      'Data Intelligence': ['SerpAPI (Google search-based market signals)'],
-      Database: ['MongoDB (ideas + landing pages)'],
-      Architecture: ['RESTful API design', 'Safe JSON extraction & fallback handling']
-    },
-    overview:
-      'Most systems can generate startup ideas — very few can validate them like real investors or product teams. LaunchPad bridges that gap by combining AI reasoning, market intelligence signals and automated product generation.',
-    features: [
-      'Generates structured startup ideas using LLMs',
-      'Breaks down problem \u2192 solution \u2192 target market',
-      'Extracts market pain points & user complaints',
-      'Identifies feature gaps and opportunities',
-      'Performs AI-based feasibility & validation scoring',
-      'Automatically generates SaaS landing pages (HTML output)'
-    ],
-    pipeline: [
-      'User startup idea input',
-      'AI idea structuring (LLM)',
-      'Market data extraction (SerpAPI)',
-      'AI analysis — pain points, opportunities, sentiment',
-      'Validation scoring',
-      'SaaS landing page generation',
-      'Output stored in MongoDB'
-    ],
-    story:
-      'At first the system only generated startup ideas from raw LLM output — results were unstructured and inconsistent. I redesigned the pipeline into a multi-stage AI system: idea generation, market signal extraction, AI-driven synthesis of pain points and opportunities, a validation scoring engine, and automated landing-page generation. The biggest challenges were inconsistent LLM JSON outputs, noisy real-world search data and unreliable AI responses — solved with strict prompt engineering, a safe JSON parsing layer, a fallback response system, and structured output enforcement.'
-  },
-  {
-    id: 'fixitup',
-    index: '04',
-    name: 'FixItUp',
-    tagline: 'Community issue reporting & resolution platform',
-    summary:
-      'A full-stack civic platform where citizens report local issues, volunteer teams resolve them by city, and admins manage the entire workflow with NLP-powered feedback analysis.',
-    tags: ['Flask', 'MongoDB', 'NLP', 'Full-Stack'],
-    color: '#FF9A8C',
-    cover: img('fixitup', 1),
-    images: imgs('fixitup', 17),
-    links: {},
-    stack: {
-      Backend: ['Flask', 'Flask-Login', 'Flask-Bcrypt', 'Flask-Mail / Gmail API'],
-      Database: ['MongoDB'],
-      Frontend: ['HTML5', 'CSS3', 'JavaScript', 'Jinja2 templating'],
-      NLP: ['TextBlob — feedback categorization']
-    },
-    overview:
-      'FixItUp, built with teammate Mahnoor Ishaq, helps communities report and manage local issues. Reports are forwarded to the volunteer team of the relevant city for resolution.',
-    features: [
-      'Role-based login (User / Admin)',
-      'Issue reporting and tracking',
-      'Real-time notifications',
-      'Admin dashboard with filters',
-      'Feedback collection and categorization with NLP (TextBlob)',
-      'Interactive community discussion portal'
-    ],
-    pipeline: [
-      'Citizen reports an issue',
-      'Issue routed to the volunteer team for that city',
-      'Volunteers track & resolve via dashboard',
-      'Feedback collected & categorized with NLP',
-      'Community discusses & follows progress'
-    ],
-    story:
-      'This project strengthened full-stack development skills and tackled real-world web-app challenges — from secure authentication and role-based access to building an admin dashboard with filters and an NLP-driven feedback pipeline that automatically categorizes citizen sentiment.'
-  },
-  {
-    id: 'ai-research-assistant',
-    index: '05',
-    name: 'AI Research Assistant',
-    tagline: 'RAG-powered assistant over arXiv papers & your own PDFs',
-    summary:
-      'A LangChain + RAG system that fetches arXiv papers, indexes your own PDFs locally, and answers questions about them through a Gemini-powered chatbot.',
-    tags: ['LangChain', 'RAG', 'Gemini', 'ChromaDB'],
-    color: '#C9A6FF',
-    cover: img('airesearch', 1),
-    images: imgs('airesearch', 7),
-    links: {},
-    stack: {
-      Orchestration: ['LangChain', 'RAG (Retrieval-Augmented Generation)'],
-      'LLM': ['Gemini 1.5 Flash'],
-      Embeddings: ['Hugging Face sentence transformers'],
-      'Vector Store': ['ChromaDB'],
-      UI: ['Streamlit']
-    },
-    overview:
-      'Built to give an LLM more knowledge than it has by default — or even teach it from personal research work — using LangChain, Retrieval-Augmented Generation and Gemini models.',
-    features: [
-      'Fetches the latest research papers from arXiv using keyword or ID',
-      'Lets users upload their own PDFs (thesis drafts, research reports, etc.)',
-      'Embeds and stores documents locally with sentence transformers + ChromaDB',
-      'Intelligent chatbot interface for Q&A over indexed content',
-      'Powered by Gemini 1.5 Flash for fast, contextual generation'
-    ],
-    pipeline: [
-      'Fetch papers from arXiv or accept user PDF upload',
-      'Chunk documents',
-      'Embed with Hugging Face sentence transformers',
-      'Store vectors in ChromaDB',
-      'Retrieve relevant chunks per query',
-      'Gemini 1.5 Flash generates a grounded answer in Streamlit'
-    ],
-    story:
-      'This project built deep, practical understanding of how retrievers and vector databases extend LLM capabilities — the full workflow behind document chunking, embedding and QA chains, and how to wire it all into an end-to-end Streamlit UI for research-based tools. Whether overwhelmed by dense academic PDFs or building assistants for domain-specific data, this is the pattern that scales.'
-  },
-  {
-    id: 'ai-image-generator',
-    index: '06',
-    name: 'AI Image Generator',
-    tagline: 'Text-to-image generation with CLIP-based alignment scoring',
-    summary:
-      'A text-to-image system built on Stable Diffusion, with CLIP-based evaluation of how well generated visuals match their prompts.',
-    tags: ['Stable Diffusion', 'CLIP', 'PyTorch', 'Generative AI'],
-    color: '#FF8FD9',
-    cover: img('aiimage', 1),
-    images: imgs('aiimage', 3),
-    links: {},
-    stack: {
-      'Core': ['PyTorch', 'Diffusers', 'CLIP'],
-      Tooling: ['Matplotlib', 'Hugging Face']
-    },
-    overview:
-      'A step into generative AI — a field redefining creativity, vision and language. This project builds a text-to-image generation system and evaluates the semantic alignment between generated visuals and their prompts.',
-    features: [
-      'Text-to-image generation with Stable Diffusion',
-      'CLIP-based semantic alignment scoring of image vs. prompt',
-      'Visualization of generations and alignment scores with Matplotlib'
-    ],
-    pipeline: [
-      'Prompt input',
-      'Stable Diffusion image generation (Diffusers)',
-      'CLIP embedding of prompt and generated image',
-      'Cosine similarity \u2192 alignment score',
-      'Visualize results'
-    ],
-    story:
-      'This project explored how machines can "imagine" and interpret the world from words alone — sitting at the intersection of vision and language, which opens possibilities across art, design and accessibility. The future isn\u2019t just digital — it\u2019s generative.'
-  },
-  {
-    id: 'weather-forecast',
-    index: '07',
-    name: 'Forecast Flow',
-    tagline: 'Multi-user MERN weather dashboard',
-    summary:
-      'A full-stack MERN weather app with personalized multi-user dashboards, saved locations, real-time forecasts, and data export.',
-    tags: ['MERN', 'Real-time API', 'Multi-user', 'Full-Stack'],
-    color: '#7CD9FF',
-    cover: img('weather', 1),
-    images: imgs('weather', 9),
-    links: {
-      demo: 'https://lnkd.in/dF2RygcZ'
-    },
-    stack: {
-      Frontend: ['React.js'],
-      Backend: ['Node.js', 'Express.js'],
-      Database: ['MongoDB'],
-      Integrations: ['Real-time weather API', 'YouTube data API']
-    },
-    overview:
-      'Forecast Flow was built for a technical assessment and hands-on practice strengthening full-stack MERN skills — covering current conditions, daily forecasts, and detailed insights like temperature, humidity and wind speed.',
-    features: [
-      'Multi-user personalized dashboards',
-      'CRUD operations for saved locations and preferences',
-      'Real-time weather API integration',
-      'Dynamic YouTube video suggestions related to weather',
-      'Export weather data in multiple formats',
-      'Secure authentication & session management',
-      'Responsive UI for desktop and mobile'
-    ],
-    pipeline: [
-      'User authenticates & lands on personalized dashboard',
-      'Backend fetches real-time weather data from API',
-      'User saves/manages locations (CRUD) stored in MongoDB',
-      'Related YouTube content fetched dynamically',
-      'User exports dashboard data on demand'
-    ],
-    story:
-      'A tricky edge case: the "Use My Live Location" feature sometimes returned the correct location and sometimes didn\u2019t — caused by API response delays returning outdated or approximate coordinates. Working through that taught a lot about the realities of geolocation APIs and graceful fallbacks in production.'
-  },
-  {
-    id: 'automatic-marks-calculator',
-    index: '08',
-    name: 'Automatic Marks Calculator',
-    tagline: 'OCR-based grading automation',
-    summary:
-      'A Python tool using PaddleOCR to read handwritten marked exam papers, extract scores per question, and automatically sum them into a final result.',
-    tags: ['PaddleOCR', 'Python', 'Automation', 'OCR'],
-    color: '#B8FF8C',
-    cover: img('marks', 1),
-    images: imgs('marks', 4),
-    links: {},
-    stack: {
-      Core: ['Python', 'PaddleOCR']
-    },
-    overview:
-      'A focused automation script that removes a repetitive, error-prone manual task: tallying marks across handwritten, marked exam papers.',
-    features: [
-      'Reads handwritten marks from scanned/photographed papers via OCR',
-      'Extracts per-question scores',
-      'Automatically sums scores into a final total'
-    ],
-    pipeline: [
-      'Input scanned exam paper image',
-      'PaddleOCR detects and reads handwritten marks',
-      'Per-question scores extracted',
-      'Scores summed \u2192 final total'
-    ],
-    story:
-      'A small but high-leverage script: it directly cuts the time teachers spend manually adding up marks across dozens of papers, while keeping the workflow as simple as photographing the paper.'
-  },
-  {
-    id: 'custom-transformer',
-    index: '09',
-    name: 'Custom-Built Transformer',
-    tagline: 'Seq2Seq Transformer from scratch — English to French',
-    summary:
-      'A from-scratch PyTorch implementation of a Seq2Seq Transformer for English-to-French translation — built to deeply understand the architecture behind GPT and Gemini.',
-    tags: ['PyTorch', 'Transformers', 'NLP', 'From Scratch'],
-    color: '#FFD17C',
-    cover: null,
-    images: [],
-    links: {},
-    stack: {
-      Core: ['PyTorch'],
-      Concepts: [
-        'Token embeddings',
-        'Positional encodings',
-        'Multi-head self-attention',
-        'Encoder-decoder architecture',
-        'Autoregressive decoding'
-      ]
-    },
-    overview:
-      'Before diving into large language models, I wanted to understand what powers them. To explore the foundations, I implemented a custom English-to-French translator using a Seq2Seq Transformer model in PyTorch, entirely from scratch.',
-    features: [
-      'Manually implemented token embeddings',
-      'Manually implemented positional encodings',
-      'Multi-head self-attention from scratch',
-      'Full encoder-decoder architecture',
-      'Step-by-step autoregressive translation logic'
-    ],
-    pipeline: [
-      'Tokenize English source sentence',
-      'Embed tokens + add positional encodings',
-      'Encoder: multi-head self-attention layers',
-      'Decoder: autoregressive generation with cross-attention',
-      'Output French translation token by token'
-    ],
-    story:
-      'Transformers are the backbone of modern LLMs like GPT and Gemini. Building one by hand — coding the embeddings, positional encodings, attention mechanism and decoder loop — gave a deep, intuitive understanding of attention and autoregressive decoding that no amount of reading about LLM APIs could replace. If you\u2019re curious about the core of generative AI, building a mini Transformer before jumping into LLM APIs is genuinely worth it.'
-  }
+
+{
+id: 'sizewise',
+index: '01',
+name: 'SizeWise',
+tagline: 'AI foot measurement & virtual shoe try-on',
+summary:
+'Computer-vision system that measures feet from a live webcam feed and renders a realistic 3D virtual shoe try-on — solving the #1 problem in online footwear shopping: sizing.',
+tags: ['Computer Vision', 'YOLO', 'Three.js', 'FastAPI'],
+color: '#7C9EFF',
+cover: img('sizewise', 1),
+images: imgs('sizewise', 6),
+
+links: {
+github: 'https://lnkd.in/dJQkAzWB'
+},
+
+stack: {
+Frontend: ['React.js'],
+Backend: ['Node.js', 'FastAPI (Python)'],
+'AI Models': [
+'Custom-trained YOLO-Seg',
+'YOLO Keypoint Detection'
+],
+'3D & Rendering': [
+'Three.js',
+'GLTF/GLB shoe models (Blender)'
+],
+Deployment: [
+'Vercel',
+'Render'
+],
+Tooling: [
+'Git & GitHub'
+]
+},
+
+overview:
+'SizeWise is an intelligent system built to solve one of the biggest challenges in online footwear shopping: finding the correct shoe size and visualizing the fit without physically trying shoes on.',
+
+features: [
+'Detects and segments the user’s feet in real time',
+'Calculates accurate foot measurements using AI',
+'Detects custom foot keypoints for proper shoe alignment',
+'Provides realistic virtual shoe try-on with 3D rendering',
+'Helps users find the best fitting shoe size digitally'
+],
+
+pipeline: [
+'Webcam feed',
+'YOLO-Seg foot segmentation',
+'YOLO keypoint detection',
+'Measurement extraction',
+'FastAPI inference',
+'Three.js virtual try-on'
+],
+
+story:
+'We started with traditional computer-vision techniques for foot measurement, but they struggled with lighting variations, inconsistent edge detection, background noise and real-world accuracy. To solve this, we trained our own YOLO-Segmentation model for accurate foot detection and a YOLO Keypoint Detection model for landmark detection — enabling precise shoe placement, rotation alignment, scaling, perspective correction and real-time movement tracking.'
+},
+
+
+{
+id: 'covenantwatch',
+index: '02',
+name: 'CovenantWatch',
+tagline: 'AI-powered loan covenant monitoring system',
+summary:
+'A full-stack RAG + real-time monitoring platform that reads loan agreements, tracks financial covenants against live accounting data, and alerts CFOs the instant a breach occurs.',
+
+tags: [
+'Hybrid RAG',
+'GPT-4o',
+'Real-time',
+'Full-Stack'
+],
+
+color: '#9FFFB0',
+
+cover: CW_SCREENSHOT,
+
+images: imgs('covenantwatch', 17),
+
+links: {
+demo: 'https://lnkd.in/dssn65Fx'
+},
+
+stack: {
+
+Frontend: [
+'React + TypeScript',
+'Socket.IO real-time dashboard'
+],
+
+Backend: [
+'Node.js + Express',
+'MongoDB',
+'QuickBooks Integration',
+'Socket.IO',
+'Nodemailer'
+],
+
+'AI / Retrieval': [
+'ChromaDB + OpenAI text-embedding-3-large',
+'BM25 keyword search',
+'Reciprocal Rank Fusion (RRF)',
+'Maximal Marginal Relevance (MMR)',
+'GPT-4o generation with citations'
 ]
 
-export const getProjectById = (id) => projects.find((p) => p.id === id)
+},
+
+overview:
+'Loan covenant compliance is poorly solved at the mid-market level. CovenantWatch eliminates manual monitoring by continuously analyzing agreements and financial data to detect compliance risks.',
+
+features: [
+
+'Parses loan agreement PDFs with AI',
+'Extracts covenant logic, thresholds and conditions',
+'Syncs financial data from QuickBooks',
+'Recalculates covenant ratios automatically',
+'Monitors financial health against agreements',
+'Answers questions using grounded AI responses with citations',
+'Sends real-time breach alerts'
+
+],
+
+pipeline: [
+
+'Document ingestion',
+'Semantic search using ChromaDB',
+'BM25 keyword retrieval',
+'RRF ranking fusion',
+'MMR context optimization',
+'GPT-4o response generation'
+
+],
+
+story:
+'Loan agreements contain complex financial rules and edge cases. I built a hybrid retrieval pipeline combining semantic search and keyword search to improve accuracy, along with a real-time monitoring engine that evaluates covenant states and alerts stakeholders immediately.'
+},
+
+
+{
+id: 'ai-support-agent',
+index: '03',
+
+name: 'AI Customer Support Agent',
+
+tagline:
+'RAG-powered customer support automation with intelligent escalation',
+
+summary:
+'An AI-powered customer support system that uses Retrieval-Augmented Generation (RAG) to provide accurate responses from company knowledge bases and automatically escalates complex issues to Zendesk.',
+
+tags: [
+'RAG',
+'LangGraph',
+'LLM Agents',
+'FastAPI'
+],
+
+color: '#6EE7B7',
+
+cover: img('ai-support-agent', 1),
+
+images: [],
+
+video:
+'https://www.youtube.com/watch?v=wTyNRMMJTjc',
+
+links: {
+github:
+'https://github.com/faiza22-byte/AI-customer-support-system'
+},
+
+stack: {
+
+Languages: [
+'Python',
+'JavaScript',
+'SQL'
+],
+
+'Frameworks & Libraries': [
+'FastAPI',
+'React.js',
+'LangGraph',
+'LangChain'
+],
+
+'Database & Storage': [
+'PostgreSQL',
+'ChromaDB (Vector Database)'
+],
+
+'AI & APIs': [
+'OpenAI API',
+'Retrieval-Augmented Generation (RAG)',
+'LLM Agents',
+'Zendesk API'
+],
+
+'Tools & Platforms': [
+'Docker',
+'Git',
+'GitHub',
+'REST APIs',
+'Postman'
+]
+
+},
+
+overview:
+'An intelligent customer support assistant combining RAG, LLM reasoning and workflow automation to provide accurate customer responses and efficient escalation.',
+
+features: [
+
+'AI-powered customer conversations using RAG architecture',
+
+'Context-aware responses based on company knowledge sources',
+
+'Document ingestion and semantic search for relevant information retrieval',
+
+'LLM-based reasoning and agent workflows using LangGraph',
+
+'Automated escalation system integrated with Zendesk',
+
+'Admin dashboard for managing knowledge sources, monitoring conversations and tracking escalations',
+
+'Scalable backend architecture designed for SaaS support use cases'
+
+],
+
+pipeline: [
+
+'Knowledge base ingestion',
+
+'Document processing',
+
+'Vector embedding generation',
+
+'Semantic search',
+
+'LangGraph agent reasoning',
+
+'AI response generation',
+
+'Zendesk escalation workflow'
+
+],
+
+story:
+'This project strengthened my experience in building Generative AI applications, AI agent workflows and automation systems by combining intelligent decision-making with reliable backend engineering.'
+},
+{
+id: 'real-estate-ai-automation',
+index: '04',
+
+name: 'Real Estate AI Lead Automation System',
+
+tagline:
+'AI-powered lead qualification and sales automation platform',
+
+summary:
+'An AI automation system that qualifies, follows up, and books real estate leads automatically using AI agents, voice automation, and workflow orchestration.',
+
+tags: [
+'AI Automation',
+'Voice AI',
+'n8n',
+'OpenAI'
+],
+
+color: '#FBBF24',
+
+cover: img('real-estate-ai', 1),
+
+images: [],
+
+video:
+'https://www.youtube.com/watch?v=6vhAQmEujv0',
+
+links: {
+github: ''
+},
+
+stack: {
+
+Languages: [
+'Python',
+'JavaScript'
+],
+
+'Frameworks & Libraries': [
+'n8n',
+'FastAPI'
+],
+
+'AI & Automation': [
+'OpenAI',
+'Vapi Voice AI',
+'AI Agents'
+],
+
+'Database & CRM': [
+'Airtable',
+'CRM Integrations'
+],
+
+'Tools & Platforms': [
+'Cal.com',
+'Git',
+'GitHub',
+'REST APIs'
+]
+
+},
+
+overview:
+'An AI-powered sales automation system built for real estate businesses to instantly engage leads, qualify prospects, and schedule appointments without manual intervention.',
+
+features: [
+
+'AI-based lead scoring using intent, budget and timeline analysis',
+
+'Automated personalized follow-up messages',
+
+'Voice AI agent for qualifying hot leads',
+
+'Automatic appointment booking on agent calendars',
+
+'Real-time CRM synchronization',
+
+'Complete workflow automation using n8n'
+
+],
+
+pipeline: [
+
+'Lead collection',
+
+'AI lead qualification',
+
+'Personalized follow-up generation',
+
+'Voice AI calling',
+
+'Appointment scheduling',
+
+'CRM synchronization'
+
+],
+
+story:
+'Most real estate opportunities are lost because leads are not contacted quickly enough. This system solves that problem by combining AI agents, voice automation and workflow orchestration to engage leads instantly and convert conversations into scheduled appointments.'
+},
+
+
+{
+id: 'launchpad',
+index: '05',
+
+name: 'LaunchPad',
+
+tagline:
+'AI startup idea generator & market validation system',
+
+summary:
+'An end-to-end AI pipeline that generates startup ideas, validates them using market signals, and automatically creates SaaS landing pages.',
+
+tags: [
+'GPT-4o-mini',
+'Market Intelligence',
+'Automation',
+'MERN'
+],
+
+color: '#FFC979',
+
+cover: img('launchpad', 1),
+
+images: imgs('launchpad', 16),
+
+links: {
+github:
+'https://lnkd.in/Jd_FZcf'
+},
+
+stack: {
+
+Frontend: [
+'React.js',
+'Tailwind CSS',
+'Framer Motion'
+],
+
+Backend: [
+'Node.js',
+'Express.js'
+],
+
+'AI Models': [
+'OpenAI GPT-4o-mini'
+],
+
+'Data Intelligence': [
+'SerpAPI'
+],
+
+Database: [
+'MongoDB'
+],
+
+Architecture: [
+'REST API Design',
+'JSON Parsing',
+'Fallback Handling'
+]
+
+},
+
+overview:
+'LaunchPad combines AI reasoning, market intelligence and automation to help founders validate startup ideas before building.',
+
+features: [
+
+'Generates structured startup ideas using LLMs',
+
+'Analyzes problem, solution and target market',
+
+'Extracts market pain points',
+
+'Identifies feature gaps',
+
+'AI feasibility scoring',
+
+'Generates SaaS landing pages automatically'
+
+],
+
+pipeline: [
+
+'Startup idea input',
+
+'AI idea generation',
+
+'Market research extraction',
+
+'AI validation',
+
+'Scoring engine',
+
+'Landing page generation',
+
+'MongoDB storage'
+
+],
+
+story:
+'The biggest challenge was making AI outputs consistent. I solved this using structured prompts, validation layers and fallback mechanisms to create a reliable startup analysis pipeline.'
+},
+
+
+{
+id: 'fixitup',
+index: '06',
+
+name: 'FixItUp',
+
+tagline:
+'Community issue reporting & resolution platform',
+
+summary:
+'A full-stack civic platform where citizens report issues, volunteer teams resolve them, and admins manage workflows with NLP-powered feedback analysis.',
+
+tags: [
+'Flask',
+'MongoDB',
+'NLP',
+'Full-Stack'
+],
+
+color: '#FF9A8C',
+
+cover: img('fixitup', 1),
+
+images: imgs('fixitup', 17),
+
+links: {},
+
+stack: {
+
+Backend: [
+'Flask',
+'Flask-Login',
+'Flask-Bcrypt'
+],
+
+Database: [
+'MongoDB'
+],
+
+Frontend: [
+'HTML5',
+'CSS3',
+'JavaScript',
+'Jinja2'
+],
+
+NLP: [
+'TextBlob'
+]
+
+},
+
+overview:
+'FixItUp helps communities report and manage local problems by connecting citizens, volunteers and administrators.',
+
+features: [
+
+'Role-based authentication',
+
+'Issue reporting and tracking',
+
+'Admin dashboard',
+
+'Real-time notifications',
+
+'NLP feedback categorization',
+
+'Community discussion portal'
+
+],
+
+pipeline: [
+
+'Citizen submits issue',
+
+'Issue routed to volunteer team',
+
+'Volunteer resolves issue',
+
+'Feedback collection',
+
+'NLP sentiment analysis'
+
+],
+
+story:
+'This project improved my understanding of secure authentication, role-based systems, dashboards and NLP-based text analysis for real-world applications.'
+},
+
+
+{
+id: 'ai-research-assistant',
+index: '07',
+
+name: 'AI Research Assistant',
+
+tagline:
+'RAG-powered assistant over arXiv papers and PDFs',
+
+summary:
+'A LangChain and RAG system that retrieves research papers and personal documents and answers questions using a Gemini-powered chatbot.',
+
+tags: [
+'LangChain',
+'RAG',
+'Gemini',
+'ChromaDB'
+],
+
+color: '#C9A6FF',
+
+cover: img('airesearch', 1),
+
+images: imgs('airesearch', 7),
+
+links: {},
+
+stack: {
+
+Orchestration: [
+'LangChain',
+'RAG'
+],
+
+LLM: [
+'Gemini 1.5 Flash'
+],
+
+Embeddings: [
+'Hugging Face Sentence Transformers'
+],
+
+'Vector Store': [
+'ChromaDB'
+],
+
+UI: [
+'Streamlit'
+]
+
+},
+
+overview:
+'An AI research assistant that extends LLM capabilities by connecting models with external knowledge sources.',
+
+features: [
+
+'Fetches papers from arXiv',
+
+'Supports PDF uploads',
+
+'Creates embeddings',
+
+'Semantic document search',
+
+'Chat interface over documents'
+
+],
+
+pipeline: [
+
+'Document ingestion',
+
+'Text chunking',
+
+'Embedding generation',
+
+'Vector storage',
+
+'Context retrieval',
+
+'AI response generation'
+
+],
+
+story:
+'This project helped me understand how retrieval systems, embeddings and vector databases extend the capabilities of large language models.'
+}, 
+{
+id: 'ai-image-generator',
+index: '08',
+
+name: 'AI Image Generator',
+
+tagline:
+'Text-to-image generation with CLIP-based alignment scoring',
+
+summary:
+'A text-to-image generation system built using Stable Diffusion with CLIP-based evaluation to measure how closely generated images match user prompts.',
+
+tags: [
+'Stable Diffusion',
+'CLIP',
+'PyTorch',
+'Generative AI'
+],
+
+color: '#FF8FD9',
+
+cover: img('aiimage', 1),
+
+images: imgs('aiimage', 3),
+
+links: {},
+
+stack: {
+
+Core: [
+'PyTorch',
+'Diffusers',
+'CLIP'
+],
+
+Tooling: [
+'Matplotlib',
+'Hugging Face'
+]
+
+},
+
+overview:
+'A Generative AI project exploring the connection between language and vision by creating images from text prompts and evaluating semantic similarity.',
+
+features: [
+
+'Text-to-image generation using Stable Diffusion',
+
+'CLIP-based image and text alignment scoring',
+
+'Visualization of generated results'
+
+],
+
+pipeline: [
+
+'User prompt input',
+
+'Stable Diffusion generation',
+
+'CLIP embedding generation',
+
+'Similarity calculation',
+
+'Result visualization'
+
+],
+
+story:
+'This project explored how AI models understand language and visual concepts by combining image generation with semantic evaluation techniques.'
+},
+
+
+{
+id: 'weather-forecast',
+index: '09',
+
+name: 'Forecast Flow',
+
+tagline:
+'Multi-user MERN weather dashboard',
+
+summary:
+'A full-stack MERN weather application with personalized dashboards, saved locations, real-time forecasts and data export functionality.',
+
+tags: [
+'MERN',
+'Real-time API',
+'Multi-user',
+'Full-Stack'
+],
+
+color: '#7CD9FF',
+
+cover: img('weather', 1),
+
+images: imgs('weather', 9),
+
+links: {
+demo:
+'https://lnkd.in/dF2RygcZ'
+},
+
+stack: {
+
+Frontend: [
+'React.js'
+],
+
+Backend: [
+'Node.js',
+'Express.js'
+],
+
+Database: [
+'MongoDB'
+],
+
+Integrations: [
+'Weather API',
+'YouTube API'
+]
+
+},
+
+overview:
+'A complete MERN application designed to provide personalized weather insights with real-time data integration.',
+
+features: [
+
+'Multi-user dashboard',
+
+'Saved locations management',
+
+'Real-time weather updates',
+
+'Weather-based video recommendations',
+
+'Data export functionality',
+
+'Secure authentication'
+
+],
+
+pipeline: [
+
+'User authentication',
+
+'Weather API request',
+
+'Backend processing',
+
+'MongoDB storage',
+
+'Dashboard rendering'
+
+],
+
+story:
+'This project improved my understanding of API integration, user authentication and building scalable full-stack applications.'
+},
+
+
+{
+id: 'automatic-marks-calculator',
+index: '10',
+
+name: 'Automatic Marks Calculator',
+
+tagline:
+'OCR-based grading automation',
+
+summary:
+'A Python automation tool that extracts handwritten marks from exam papers using OCR and automatically calculates final scores.',
+
+tags: [
+'PaddleOCR',
+'Python',
+'Automation',
+'OCR'
+],
+
+color: '#B8FF8C',
+
+cover: img('marks', 1),
+
+images: imgs('marks', 4),
+
+links: {},
+
+stack: {
+
+Core: [
+'Python',
+'PaddleOCR'
+]
+
+},
+
+overview:
+'A lightweight automation system designed to reduce manual effort in exam marking and score calculation.',
+
+features: [
+
+'Reads handwritten marks from images',
+
+'Extracts individual scores',
+
+'Automatically calculates totals'
+
+],
+
+pipeline: [
+
+'Upload scanned paper',
+
+'OCR processing',
+
+'Score extraction',
+
+'Final calculation'
+
+],
+
+story:
+'This project focused on solving a repetitive real-world problem by applying OCR automation to reduce human effort and errors.'
+},
+
+
+{
+id: 'custom-transformer',
+index: '11',
+
+name: 'Custom-Built Transformer',
+
+tagline:
+'Seq2Seq Transformer from scratch — English to French',
+
+summary:
+'A PyTorch implementation of a Transformer model built from scratch to understand the architecture behind modern LLMs.',
+
+tags: [
+'PyTorch',
+'Transformers',
+'NLP',
+'From Scratch'
+],
+
+color: '#FFD17C',
+
+cover: null,
+
+images: [],
+
+links: {},
+
+stack: {
+
+Core: [
+'PyTorch'
+],
+
+Concepts: [
+
+'Token Embeddings',
+
+'Positional Encoding',
+
+'Multi-head Attention',
+
+'Encoder-Decoder Architecture',
+
+'Autoregressive Decoding'
+
+]
+
+},
+
+overview:
+'A deep learning project implementing the core architecture behind modern language models.',
+
+features: [
+
+'Custom token embeddings',
+
+'Positional encoding',
+
+'Self-attention implementation',
+
+'Encoder-decoder transformer',
+
+'Autoregressive translation'
+
+],
+
+pipeline: [
+
+'Tokenization',
+
+'Embedding generation',
+
+'Encoder processing',
+
+'Decoder generation',
+
+'Translation output'
+
+],
+
+story:
+'Building a Transformer from scratch provided deeper understanding of the architecture powering models like GPT and Gemini.'
+}
+
+];
+
+
+export const getProjectById = (id) =>
+  projects.find((p) => p.id === id);
+
 
 export const featuredOrder = [
-  'sizewise',
-  'covenantwatch',
-  'launchpad',
-  'fixitup',
-  'ai-research-assistant',
-  'automatic-marks-calculator',
-  'custom-transformer',
-  'ai-image-generator',
-  'weather-forecast'
-]
+
+'sizewise',
+
+'ai-support-agent',
+
+'real-estate-ai-automation',
+
+'covenantwatch',
+
+'launchpad',
+
+'ai-research-assistant',
+
+'custom-transformer',
+
+'ai-image-generator',
+
+'fixitup',
+
+'weather-forecast',
+
+'automatic-marks-calculator'
+
+];

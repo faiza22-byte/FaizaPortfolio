@@ -6,7 +6,11 @@ export default function ProjectCard({ project }) {
   const cardRef = useRef(null);
   const [imgIndex, setImgIndex] = useState(0);
 
-  const images = project?.images?.length ? project.images : null;
+  const images = project?.images?.length 
+  ? project.images 
+  : project?.cover 
+    ? [project.cover] 
+    : null;
 
   // SAFE hover tilt (does NOT break grid)
   const handleMove = (e) => {
@@ -58,32 +62,37 @@ export default function ProjectCard({ project }) {
       <Link to={`/project/${project.id}`} className="project-card__link">
 
         <div className="project-card__media">
-          <div className="project-card__media-inner">
-            {images ? (
-              <img src={images[imgIndex]} alt={project.name} />
-            ) : (
-              <div className="fallback">{project.name}</div>
-            )}
-          </div>
+  <div className="project-card__media-inner">
+    {images ? (
+      <img 
+        src={images[imgIndex]} 
+        alt={project.name} 
+      />
+    ) : (
+      <div className="fallback">
+        {project.name}
+      </div>
+    )}
+  </div>
 
-          {images?.length > 1 && (
-            <>
-              <button
-                className="project-card__nav project-card__nav--prev"
-                onClick={(e) => cycle(-1, e)}
-              >
-                ‹
-              </button>
+  {images?.length > 1 && (
+    <>
+      <button
+        className="project-card__nav project-card__nav--prev"
+        onClick={(e) => cycle(-1, e)}
+      >
+        ‹
+      </button>
 
-              <button
-                className="project-card__nav project-card__nav--next"
-                onClick={(e) => cycle(1, e)}
-              >
-                ›
-              </button>
-            </>
-          )}
-        </div>
+      <button
+        className="project-card__nav project-card__nav--next"
+        onClick={(e) => cycle(1, e)}
+      >
+        ›
+      </button>
+    </>
+  )}
+</div>
 
         <div className="project-card__body">
           <div className="project-card__heading">

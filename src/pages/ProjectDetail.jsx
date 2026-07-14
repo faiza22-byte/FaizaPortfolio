@@ -131,12 +131,28 @@ export default function ProjectDetail() {
           <p>{project.story}</p>
         </motion.section>
 
-        {project.images?.length > 0 && (
-          <motion.section className="pd__section" {...fadeUp(0.35)}>
-            <h2>Screenshots</h2>
-            <Gallery images={project.images} name={project.name} />
-          </motion.section>
-        )}
+        {project.video && (
+  <motion.section className="pd__section" {...fadeUp(0.35)}>
+    <h2>Project Demo</h2>
+
+    <div className="pd__video">
+      <iframe
+        src={project.video.replace("watch?v=", "embed/")}
+        title={`${project.name} demo`}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowFullScreen
+      />
+    </div>
+  </motion.section>
+)}
+
+
+{project.images?.length > 0 && (
+  <motion.section className="pd__section" {...fadeUp(0.35)}>
+    <h2>Screenshots</h2>
+    <Gallery images={project.images} name={project.name} />
+  </motion.section>
+)}
       </div>
 
       <nav className="pd__pager container">

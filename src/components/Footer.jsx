@@ -120,7 +120,7 @@ export default function Footer() {
 
           {/* DOWNLOAD BUTTON */}
           <a
-  href="/cv_faizagull_se.pdf"
+  href="/Faiza_gull_resume_se.pdf"
   download
   className="footer__download-btn"
 >
